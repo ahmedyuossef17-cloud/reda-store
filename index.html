@@ -128,7 +128,7 @@
     .card.hidden { display: none; }
 
     .thumb-wrap {
-      height: 245px;
+      height: 250px;
       background: #e7dfd4;
       overflow: hidden;
       position: relative;
@@ -142,7 +142,7 @@
       display: block;
     }
 
-    /* عرض النصف الأيسر (الأحمر - Model 1006) */
+    /* إظهار القطعة الحمراء (Model 1006) من صورة lingerie.jpg */
     .crop-red {
       width: 200% !important;
       max-width: none !important;
@@ -151,7 +151,7 @@
       object-position: 18% top !important;
     }
 
-    /* عرض النصف الأيمن (الموف - Model 1015) */
+    /* إظهار القطعة الموف (Model 1015) من صورة lingerie.jpg */
     .crop-purple {
       width: 200% !important;
       max-width: none !important;
@@ -260,14 +260,14 @@
 <body>
   <header>
     <div class="nav-wrap">
-      <a class="brand" href="#">ريد ستور | REDA STORE</a>
+      <a class="brand" href="#top">ريد ستور | REDA STORE</a>
       <button class="cart-btn" type="button" id="openCartBtn">
         السلة (<span id="cartCount">0</span>)
       </button>
     </div>
   </header>
 
-  <section class="hero">
+  <section class="hero" id="top">
     <h1>إطلالات هادئة بتفاصيل أنيقة</h1>
     <p>تشكيلة مختارة من العبايات والأطقم واللانجري وإسدال الصلاة.</p>
   </section>
@@ -313,8 +313,155 @@
 
     <article class="card" data-cat="lingerie">
       <div class="thumb-wrap">
-        <img
-          class="crop-red"
-          src="lingerie.jpg?v=2"
-          alt="لانجري أحمر دانتيل - Model 1006"
-          onerror="this.className=''; this.src='
+        <img class="crop-red" src="./lingerie.jpg" alt="لانجري أحمر دانتيل - Model 1006" />
+      </div>
+      <div class="card-body">
+        <span class="tag">لانجري</span>
+        <h2 class="card-title">لانجري أحمر دانتيل — Model 1006</h2>
+        <p class="card-desc">تصميم ناعم باللون الأحمر مع تفاصيل دانتيل وربطة أمامية.</p>
+        <div class="card-foot">
+          <span class="price">690 ج.م</span>
+          <button class="add-btn" type="button" onclick="addItem('لانجري أحمر دانتيل — Model 1006', 690)">أضف للسلة</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="lingerie">
+      <div class="thumb-wrap">
+        <img class="crop-purple" src="./lingerie.jpg" alt="لانجري موف دانتيل - Model 1015" />
+      </div>
+      <div class="card-body">
+        <span class="tag">لانجري</span>
+        <h2 class="card-title">لانجري موف دانتيل — Model 1015</h2>
+        <p class="card-desc">تصميم أنثوي باللون الموف مع حواف دانتيل على الصدر والذيل.</p>
+        <div class="card-foot">
+          <span class="price">720 ج.م</span>
+          <button class="add-btn" type="button" onclick="addItem('لانجري موف دانتيل — Model 1015', 720)">أضف للسلة</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="prayer">
+      <div class="thumb-wrap">
+        <img src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=800&q=80" alt="إسدال صلاة قطن مطرز" />
+      </div>
+      <div class="card-body">
+        <span class="tag">إسدال الصلاة</span>
+        <h2 class="card-title">إسدال صلاة قطن مطرز</h2>
+        <p class="card-desc">إسدال صلاة محتشم وفضفاض بخامة قطنية مريحة وطرحة متصلة.</p>
+        <div class="card-foot">
+          <span class="price">650 ج.م</span>
+          <button class="add-btn" type="button" onclick="addItem('إسدال صلاة قطن مطرز', 650)">أضف للسلة</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="prayer">
+      <div class="thumb-wrap">
+        <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=800&q=80" alt="إسدال صلاة كريب سادة" />
+      </div>
+      <div class="card-body">
+        <span class="tag">إسدال الصلاة</span>
+        <h2 class="card-title">إسدال صلاة كريب سادة</h2>
+        <p class="card-desc">إسدال واسع وساتر بقصة انسيابية وخامة ناعمة لا تتجعد بسهولة.</p>
+        <div class="card-foot">
+          <span class="price">580 ج.م</span>
+          <button class="add-btn" type="button" onclick="addItem('إسدال صلاة كريب سادة', 580)">أضف للسلة</button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>سلة التسوق</h2>
+        <button class="close-btn" type="button" id="closeCartBtn" aria-label="إغلاق">×</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="cart-total">
+        <span>الإجمالي</span>
+        <span id="cartTotal">0 ج.م</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cart = [];
+    const cards = document.querySelectorAll("#productsGrid .card");
+    const filterBtns = document.querySelectorAll("#filters .filter-btn");
+    const cartCountEl = document.getElementById("cartCount");
+    const cartModalEl = document.getElementById("cartModal");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+
+    function addItem(name, price) {
+      const existing = cart.find(function (i) { return i.name === name; });
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name: name, price: price, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      let totalQty = 0;
+      let totalPrice = 0;
+
+      for (let i = 0; i < cart.length; i += 1) {
+        totalQty += cart[i].qty;
+        totalPrice += cart[i].price * cart[i].qty;
+      }
+
+      cartCountEl.textContent = String(totalQty);
+      cartTotalEl.textContent = totalPrice + " ج.م";
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = '<p class="empty-msg">السلة فارغة حالياً.</p>';
+        return;
+      }
+
+      let html = "";
+      for (let i = 0; i < cart.length; i += 1) {
+        const item = cart[i];
+        html +=
+          '<div class="cart-item">' +
+            '<span>' + item.name + ' × ' + item.qty + '</span>' +
+            '<strong>' + (item.price * item.qty) + ' ج.م</strong>' +
+          '</div>';
+      }
+      cartItemsEl.innerHTML = html;
+    }
+
+    for (let i = 0; i < filterBtns.length; i += 1) {
+      filterBtns[i].addEventListener("click", function () {
+        const cat = this.getAttribute("data-cat");
+        for (let j = 0; j < filterBtns.length; j += 1) {
+          filterBtns[j].classList.toggle("active", filterBtns[j] === this);
+        }
+        for (let k = 0; k < cards.length; k += 1) {
+          const cardCat = cards[k].getAttribute("data-cat");
+          const show = cat === "all" || cardCat === cat;
+          cards[k].classList.toggle("hidden", !show);
+        }
+      });
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", function () {
+      renderCart();
+      cartModalEl.classList.add("open");
+    });
+
+    document.getElementById("closeCartBtn").addEventListener("click", function () {
+      cartModalEl.classList.remove("open");
+    });
+
+    cartModalEl.addEventListener("click", function (e) {
+      if (e.target === cartModalEl) cartModalEl.classList.remove("open");
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>
