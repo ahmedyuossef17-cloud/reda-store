@@ -80,6 +80,43 @@
     .hero h1 { font-size: 1.85rem; margin-bottom: 8px; }
     .hero p { color: var(--muted); }
 
+    .gardenia-banner {
+      max-width: 1120px;
+      margin: 14px auto;
+      padding: 18px 24px;
+      background: linear-gradient(120deg, #efe7dc 0%, #e4d8c8 100%);
+      border: 1px solid #d7cbb9;
+      border-radius: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gardenia-badge {
+      display: inline-block;
+      background: var(--accent-dark);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .gardenia-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .gardenia-sub {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
     .filters {
       max-width: 1120px;
       margin: 18px auto;
@@ -140,23 +177,6 @@
       object-fit: cover;
       object-position: top center;
       display: block;
-    }
-
-    /* عرض كل قطعة من lingerie.jpg بشكل كامل ومتناسق داخل الإطار */
-    .lingerie-frame {
-      width: 100%;
-      height: 100%;
-      background-image: url('./lingerie.jpg');
-      background-repeat: no-repeat;
-      background-size: 205% auto;
-    }
-
-    .lingerie-red {
-      background-position: 18% 12%;
-    }
-
-    .lingerie-purple {
-      background-position: 84% 12%;
     }
 
     .card-body { padding: 18px; }
@@ -227,218 +247,4 @@
       margin-bottom: 16px;
     }
 
-    .close-btn {
-      background: transparent;
-      border: none;
-      font-size: 1.3rem;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
-    }
-
-    .cart-total {
-      margin-top: 16px;
-      display: flex;
-      justify-content: space-between;
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
-
-    .empty-msg { color: var(--muted); text-align: center; padding: 20px 0; }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="#top">ريد ستور | REDA STORE</a>
-      <button class="cart-btn" type="button" id="openCartBtn">
-        السلة (<span id="cartCount">0</span>)
-      </button>
-    </div>
-  </header>
-
-  <section class="hero" id="top">
-    <h1>إطلالات هادئة بتفاصيل أنيقة</h1>
-    <p>تشكيلة مختارة من العبايات والأطقم واللانجري وإسدال الصلاة.</p>
-  </section>
-
-  <div class="filters" id="filters">
-    <button class="filter-btn active" type="button" data-cat="all">الكل</button>
-    <button class="filter-btn" type="button" data-cat="abaya">عبايات</button>
-    <button class="filter-btn" type="button" data-cat="set">أطقم</button>
-    <button class="filter-btn" type="button" data-cat="lingerie">لانجري</button>
-    <button class="filter-btn" type="button" data-cat="prayer">إسدال الصلاة</button>
-  </div>
-
-  <main class="grid" id="productsGrid">
-    <article class="card" data-cat="abaya">
-      <div class="thumb-wrap">
-        <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80" alt="عباية الكتان الرملي" />
-      </div>
-      <div class="card-body">
-        <span class="tag">عبايات</span>
-        <h2 class="card-title">عباية الكتان الرملي</h2>
-        <p class="card-desc">قصة انسيابية خفيفة بلون رملي دافئ مع أكمام عملية.</p>
-        <div class="card-foot">
-          <span class="price">1450 ج.م</span>
-          <button class="add-btn" type="button" onclick="addItem('عباية الكتان الرملي', 1450)">أضف للسلة</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="card" data-cat="set">
-      <div class="thumb-wrap">
-        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="طقم اللينين الزيتوني" />
-      </div>
-      <div class="card-body">
-        <span class="tag">أطقم</span>
-        <h2 class="card-title">طقم اللينين الزيتوني</h2>
-        <p class="card-desc">قطعتان بقصة مريحة ولون زيتوني هادئ للنهار والسفر.</p>
-        <div class="card-foot">
-          <span class="price">1680 ج.م</span>
-          <button class="add-btn" type="button" onclick="addItem('طقم اللينين الزيتوني', 1680)">أضف للسلة</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="card" data-cat="lingerie">
-      <div class="thumb-wrap">
-        <div class="lingerie-frame lingerie-red" role="img" aria-label="لانجري أحمر دانتيل - Model 1006"></div>
-      </div>
-      <div class="card-body">
-        <span class="tag">لانجري</span>
-        <h2 class="card-title">لانجري أحمر دانتيل — Model 1006</h2>
-        <p class="card-desc">تصميم ناعم باللون الأحمر مع تفاصيل دانتيل وربطة أمامية.</p>
-        <div class="card-foot">
-          <span class="price">690 ج.م</span>
-          <button class="add-btn" type="button" onclick="addItem('لانجري أحمر دانتيل — Model 1006', 690)">أضف للسلة</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="card" data-cat="lingerie">
-      <div class="thumb-wrap">
-        <div class="lingerie-frame lingerie-purple" role="img" aria-label="لانجري موف دانتيل - Model 1015"></div>
-      </div>
-      <div class="card-body">
-        <span class="tag">لانجري</span>
-        <h2 class="card-title">لانجري موف دانتيل — Model 1015</h2>
-        <p class="card-desc">تصميم أنثوي باللون الموف مع حواف دانتيل على الصدر والذيل.</p>
-        <div class="card-foot">
-          <span class="price">720 ج.م</span>
-          <button class="add-btn" type="button" onclick="addItem('لانجري موف دانتيل — Model 1015', 720)">أضف للسلة</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="card" data-cat="prayer">
-      <div class="thumb-wrap">
-        <img src="https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=800&q=80" alt="إسدال صلاة قطن مطرز" />
-      </div>
-      <div class="card-body">
-        <span class="tag">إسدال الصلاة</span>
-        <h2 class="card-title">إسدال صلاة قطن مطرز</h2>
-        <p class="card-desc">إسدال صلاة محتشم وفضفاض بخامة قطنية مريحة وطرحة متصلة.</p>
-        <div class="card-foot">
-          <span class="price">650 ج.م</span>
-          <button class="add-btn" type="button" onclick="addItem('إسدال صلاة قطن مطرز', 650)">أضف للسلة</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="card" data-cat="prayer">
-      <div class="thumb-wrap">
-        <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=800&q=80" alt="إسدال صلاة كريب سادة" />
-      </div>
-      <div class="card-body">
-        <span class="tag">إسدال الصلاة</span>
-        <h2 class="card-title">إسدال صلاة كريب سادة</h2>
-        <p class="card-desc">إسدال واسع وساتر بقصة انسيابية وخامة ناعمة لا تتجعد بسهولة.</p>
-        <div class="card-foot">
-          <span class="price">580 ج.م</span>
-          <button class="add-btn" type="button" onclick="addItem('إسدال صلاة كريب سادة', 580)">أضف للسلة</button>
-        </div>
-      </div>
-    </article>
-  </main>
-
-  <div class="modal-backdrop" id="cartModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h2>سلة التسوق</h2>
-        <button class="close-btn" type="button" id="closeCartBtn" aria-label="إغلاق">×</button>
-      </div>
-      <div id="cartItems"></div>
-      <div class="cart-total">
-        <span>الإجمالي</span>
-        <span id="cartTotal">0 ج.م</span>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const cart = [];
-    const cards = document.querySelectorAll("#productsGrid .card");
-    const filterBtns = document.querySelectorAll("#filters .filter-btn");
-    const cartCountEl = document.getElementById("cartCount");
-    const cartModalEl = document.getElementById("cartModal");
-    const cartItemsEl = document.getElementById("cartItems");
-    const cartTotalEl = document.getElementById("cartTotal");
-
-    function addItem(name, price) {
-      const existing = cart.find(function (i) { return i.name === name; });
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ name: name, price: price, qty: 1 });
-      }
-      renderCart();
-    }
-
-    function renderCart() {
-      let totalQty = 0;
-      let totalPrice = 0;
-
-      for (let i = 0; i < cart.length; i += 1) {
-        totalQty += cart[i].qty;
-        totalPrice += cart[i].price * cart[i].qty;
-      }
-
-      cartCountEl.textContent = String(totalQty);
-      cartTotalEl.textContent = totalPrice + " ج.م";
-
-      if (cart.length === 0) {
-        cartItemsEl.innerHTML = '<p class="empty-msg">السلة فارغة حالياً.</p>';
-        return;
-      }
-
-      let html = "";
-      for (let i = 0; i < cart.length; i += 1) {
-        const item = cart[i];
-        html +=
-          '<div class="cart-item">' +
-            '<span>' + item.name + ' × ' + item.qty + '</span>' +
-            '<strong>' + (item.price * item.qty) + ' ج.م</strong>' +
-          '</div>';
-      }
-      cartItemsEl.innerHTML = html;
-    }
-
-    for (let i = 0; i < filterBtns.length; i += 1) {
-      filterBtns[i].addEventListener("click", function () {
-        const cat = this.getAttribute("data-cat");
-        for (let j = 0; j < filterBtns.length; j += 1) {
-          filterBtns[j].classList.toggle("active", filterBtns[j] === this);
-        }
-        for (let k = 0; k < cards.length; k += 1) {
-          const cardCat = cards[k].getAttribute("data-cat");
-          const show = cat === "all" || cardCat === cat;
-          cards[k].classList.toggle("hidden", !
+    .
